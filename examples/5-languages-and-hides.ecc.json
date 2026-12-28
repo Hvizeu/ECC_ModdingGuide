@@ -1,0 +1,46 @@
+{
+  "format": 2,
+  "id": "my_arm_mod",
+  "name": "My arm mod",
+  "author": "Me",
+  "version": "1.0.0",
+  "text": {
+    "en-us": {
+      "arm": "Steel arm",
+      "red": "Red"
+    },
+    "pt-br": {
+      "arm": "Bra\u00e7o de a\u00e7o",
+      "red": "Vermelho"
+    }
+  },
+  "options": {
+    "my_arm_slot": {
+      "part": "arms",
+      "name": "@arm",
+      "view": "arm",
+      "colors": {
+        "red": {
+          "color": "#CC0000",
+          "name": "@red"
+        }
+      }
+    }
+  },
+  "hides": [
+    {
+      "part": "my_steel_arm",
+      "hide": [
+        "a0_000_pwa_base__nails_l"
+      ],
+      "chunks": [
+        {
+          "part": "a0_001_pwa_base_hq__full",
+          "chunks": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

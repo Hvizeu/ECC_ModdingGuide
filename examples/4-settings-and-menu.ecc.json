@@ -1,0 +1,44 @@
+{
+  "format": 2,
+  "id": "my_script_mod",
+  "name": "My script mod",
+  "author": "Me",
+  "version": "1.0.0",
+  "needs": {
+    "ecc": "3.21.1"
+  },
+  "settings": [
+    {
+      "id": "glow",
+      "type": "toggle",
+      "name": "Glow",
+      "note": "Lights up at night.",
+      "default": true
+    },
+    {
+      "id": "style",
+      "type": "choice",
+      "name": "Style",
+      "choices": [
+        "Clean",
+        "Worn",
+        "Broken"
+      ],
+      "default": 0
+    },
+    {
+      "id": "strength",
+      "type": "slider",
+      "name": "Strength",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50
+    },
+    {
+      "id": "reset",
+      "type": "button",
+      "name": "Reset"
+    }
+  ]
+}

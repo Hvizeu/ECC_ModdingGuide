@@ -1,0 +1,27 @@
+{
+  "format": 2,
+  "id": "my_neck_mod",
+  "name": "My neck mod",
+  "author": "Me",
+  "version": "1.0.0",
+  "needs": {
+    "mods": [
+      "ArchiveXL"
+    ]
+  },
+  "options": {
+    "my_neck_slot": {
+      "part": "neck",
+      "name": "My neck",
+      "colors": {
+        "red": "#CC0000",
+        "gold": "#D4AF37",
+        "pink glow": {
+          "color": "#F79CFE",
+          "glow": "#FF0066",
+          "name": "Hot pink"
+        }
+      }
+    }
+  }
+}

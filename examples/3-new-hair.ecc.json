@@ -1,0 +1,15 @@
+{
+  "format": 2,
+  "id": "my_new_hair",
+  "name": "My new hair",
+  "author": "Me",
+  "version": "1.0.0",
+  "new": {
+    "long_hair": {
+      "part": "hair",
+      "name": "My long hair",
+      "body": "female",
+      "app": "my_mod\\long_hair.app"
+    }
+  }
+}

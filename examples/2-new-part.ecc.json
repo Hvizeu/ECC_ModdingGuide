@@ -1,0 +1,38 @@
+{
+  "format": 2,
+  "id": "my_new_neck",
+  "name": "My new neck",
+  "author": "Me",
+  "version": "1.0.0",
+  "new": {
+    "neck": {
+      "part": "neck",
+      "name": "My neck",
+      "body": "female",
+      "choices": [
+        {
+          "name": "Slim",
+          "app": "my_mod\\neck.app",
+          "colors": [
+            {
+              "name": "Red",
+              "color": "#CC0000",
+              "look": "slim_red"
+            },
+            {
+              "name": "Blue",
+              "color": "#0033CC",
+              "glow": "#66CCFF",
+              "look": "slim_blue"
+            }
+          ]
+        },
+        {
+          "name": "Heavy",
+          "app": "my_mod\\neck.app",
+          "look": "heavy"
+        }
+      ]
+    }
+  }
+}

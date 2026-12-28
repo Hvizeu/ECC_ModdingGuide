@@ -1,0 +1,524 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ECC mod file, format 2",
+  "type": "object",
+  "description": "An ECC mod file.",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "id"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path of this schema, for your text editor."
+    },
+    "format": {
+      "const": 2,
+      "description": "Always 2."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_]+$",
+      "maxLength": 48,
+      "description": "Your mod's id: letters, digits and _."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Name shown in the Mods tab."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Author shown in the Mods tab."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Version of your mod."
+    },
+    "archives": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "pattern": "^[^\\\\/:]+$"
+      },
+      "description": "Archives of your mod besides the one named like this file."
+    },
+    "needs": {
+      "$ref": "#/definitions/needs",
+      "description": "What your mod needs."
+    },
+    "text": {
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": {
+        "pattern": "^[A-Za-z]{2,3}(-[A-Za-z]{2,4})?$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "maxProperties": 512,
+        "propertyNames": {
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "description": "Your texts by game language code; a name that starts with @ is looked up here."
+    },
+    "options": {
+      "type": "object",
+      "maxProperties": 512,
+      "propertyNames": {
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/option"
+      },
+      "description": "Options your mod already has, by uiSlot."
+    },
+    "new": {
+      "type": "object",
+      "maxProperties": 64,
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9_]+$",
+        "maxLength": 48
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/newOption"
+      },
+      "description": "Options ECC builds from your appearance files."
+    },
+    "settings": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "$ref": "#/definitions/setting"
+      },
+      "description": "Settings ECC draws and keeps for your mod."
+    },
+    "hides": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/definitions/hide"
+      },
+      "description": "What your parts hide on V."
+    }
+  },
+  "definitions": {
+    "needs": {
+      "type": "object",
+      "description": "What the mod needs.",
+      "additionalProperties": false,
+      "properties": {
+        "ecc": {
+          "type": "string",
+          "pattern": "^\\d{1,6}(\\.\\d{1,6}){0,2}$",
+          "description": "Lowest ECC version, for example 3.16.0."
+        },
+        "mods": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": "Names of the mods that must be installed."
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "description": "One option of your mod.",
+      "additionalProperties": false,
+      "properties": {
+        "part": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "ECC part the option goes on, for example neck."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name shown: plain, @key or LocKey#number."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000,
+          "description": "Lower numbers show first among the mod lists of a part."
+        },
+        "view": {
+          "enum": [
+            "head",
+            "torso",
+            "hand",
+            "back",
+            "neck",
+            "arm",
+            "waist",
+            "legs",
+            "feet"
+          ],
+          "description": "Camera view of the tile pictures."
+        },
+        "colors": {
+          "type": "object",
+          "maxProperties": 128,
+          "propertyNames": {
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}$"
+              },
+              {
+                "$ref": "#/definitions/colorValue"
+              }
+            ]
+          },
+          "description": "Colour of each value, by value name."
+        }
+      }
+    },
+    "colorValue": {
+      "type": "object",
+      "description": "Colour, glow and name of one value.",
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Swatch colour as #RRGGBB."
+        },
+        "glow": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Glow colour as #RRGGBB."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name shown for the value."
+        }
+      }
+    },
+    "newOption": {
+      "type": "object",
+      "description": "One option ECC builds.",
+      "additionalProperties": false,
+      "required": [
+        "part"
+      ],
+      "properties": {
+        "part": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "ECC part the option goes on; hair adds a hairstyle."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name shown."
+        },
+        "body": {
+          "enum": [
+            "both",
+            "female",
+            "male"
+          ],
+          "description": "Body the option is for."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000,
+          "description": "Lower numbers show first among the mod lists of a part."
+        },
+        "view": {
+          "enum": [
+            "head",
+            "torso",
+            "hand",
+            "back",
+            "neck",
+            "arm",
+            "waist",
+            "legs",
+            "feet"
+          ],
+          "description": "Camera view of the tile pictures."
+        },
+        "choices": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/definitions/choice"
+          },
+          "description": "The choices after Off; not for a hair."
+        },
+        "app": {
+          "type": "string",
+          "pattern": "^(?![\\\\/])(?!.*:)(?!.*(^|[\\\\/])\\.{0,2}([\\\\/]|$))[ -~]+\\.[Aa][Pp][Pp]$",
+          "maxLength": 260,
+          "description": "Hair only: the appearance file of the hair."
+        },
+        "cyberware": {
+          "type": "string",
+          "pattern": "^(?![\\\\/])(?!.*:)(?!.*(^|[\\\\/])\\.{0,2}([\\\\/]|$))[ -~]+\\.[Aa][Pp][Pp]$",
+          "maxLength": 260,
+          "description": "Hair only: appearance file worn with head cyberware; app when missing."
+        },
+        "fpp": {
+          "type": "string",
+          "pattern": "^(?![\\\\/])(?!.*:)(?!.*(^|[\\\\/])\\.{0,2}([\\\\/]|$))[ -~]+\\.[Aa][Pp][Pp]$",
+          "maxLength": 260,
+          "description": "Hair only: first person appearance file."
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "description": "One choice of a new option.",
+      "additionalProperties": false,
+      "required": [
+        "app"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]+$",
+          "maxLength": 48,
+          "description": "Stable id; made from the name when missing. The word off is taken."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name shown."
+        },
+        "app": {
+          "type": "string",
+          "pattern": "^(?![\\\\/])(?!.*:)(?!.*(^|[\\\\/])\\.{0,2}([\\\\/]|$))[ -~]+\\.[Aa][Pp][Pp]$",
+          "maxLength": 260,
+          "description": "Appearance file in your archive."
+        },
+        "look": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Appearance name in the app file; needed without colors."
+        },
+        "fpp": {
+          "type": "string",
+          "pattern": "^(?![\\\\/])(?!.*:)(?!.*(^|[\\\\/])\\.{0,2}([\\\\/]|$))[ -~]+\\.[Aa][Pp][Pp]$",
+          "maxLength": 260,
+          "description": "First person appearance file."
+        },
+        "colors": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/definitions/choiceColor"
+          },
+          "description": "Colours of this choice."
+        }
+      }
+    },
+    "choiceColor": {
+      "type": "object",
+      "description": "One colour of a choice.",
+      "additionalProperties": false,
+      "required": [
+        "look"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name shown."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Swatch colour as #RRGGBB."
+        },
+        "glow": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Glow colour as #RRGGBB."
+        },
+        "look": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Appearance name in the app file."
+        }
+      }
+    },
+    "setting": {
+      "type": "object",
+      "description": "One setting.",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]+$",
+          "maxLength": 48,
+          "description": "Id your script asks with."
+        },
+        "type": {
+          "enum": [
+            "toggle",
+            "choice",
+            "slider",
+            "button"
+          ],
+          "description": "toggle, choice, slider or button."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name shown."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "One or two lines under the setting."
+        },
+        "default": {
+          "type": [
+            "boolean",
+            "number"
+          ],
+          "description": "true or false for a toggle, the index for a choice, the number for a slider."
+        },
+        "choices": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "description": "The choices of a choice."
+        },
+        "min": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000,
+          "description": "Lowest slider value."
+        },
+        "max": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000,
+          "description": "Highest slider value."
+        },
+        "step": {
+          "type": "number",
+          "minimum": -1000000000,
+          "maximum": 1000000000,
+          "description": "Slider step, above 0; 1 when missing."
+        }
+      }
+    },
+    "hide": {
+      "type": "object",
+      "description": "What one of your parts hides on V.",
+      "additionalProperties": false,
+      "required": [
+        "part"
+      ],
+      "properties": {
+        "part": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Component name of your part."
+        },
+        "hide": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "description": "Components of V it hides whole."
+        },
+        "chunks": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/definitions/hideChunk"
+          },
+          "description": "Mesh chunks it cuts out of V's components."
+        },
+        "skin": {
+          "enum": [
+            "body",
+            "face"
+          ],
+          "description": "Paint the part with V's body or face skin."
+        }
+      }
+    },
+    "hideChunk": {
+      "type": "object",
+      "description": "Chunks cut out of one component.",
+      "additionalProperties": false,
+      "required": [
+        "part",
+        "chunks"
+      ],
+      "properties": {
+        "part": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Component name of V."
+        },
+        "chunks": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 63
+          },
+          "description": "Chunk numbers, from 0."
+        }
+      }
+    }
+  }
+}
