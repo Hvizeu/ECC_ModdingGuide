@@ -3,7 +3,7 @@
   "id": "ecc_example_chest_circle",
   "name": "ECC example: chest circle tattoo",
   "author": "Hvizeu",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "needs": {
     "ecc": "3.21.1"
   },

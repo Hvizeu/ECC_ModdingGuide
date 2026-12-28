@@ -41,7 +41,7 @@ The archive holds these files, all in `ecc_example\chest_circle`:
   "id": "ecc_example_chest_circle",
   "name": "ECC example: chest circle tattoo",
   "author": "Hvizeu",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "needs": {
     "ecc": "3.21.1"
   },
@@ -107,7 +107,7 @@ Every file is a copy of one of the game's own body tattoo files, with a few valu
 1. The meshes are the game's `tx_000_pwa_base__full_tattoo_02`, `tx_000_pwa_fpp__full_tattoo_02` and `tx_000_pma_base__full_tattoo_02`, found under `base\characters\common\player_base_bodies`. The game has five of these, and each one has skin only where its own tattoo needs it. Number 02 covers the whole chest. The morph file is the game's too, pointed at the new mesh.
 2. Each mesh got four materials on `base\materials\mesh_decal.mt`. All four use the same picture in `DiffuseTexture`. `DiffuseColor` is the ink: black, red, cyan or white. `DiffuseAlpha` is how strong the ink is on the skin.
 3. Each mesh got four appearances with the names of the colours, one for each material.
-4. The picture is white, and its alpha channel says where the ink goes. It has the layout of the body's skin texture. White lets `DiffuseColor` give the colour, so one picture is enough for every colour.
+4. The picture is white, and its alpha channel says where the ink goes. It has the layout of the body's skin texture. White lets `DiffuseColor` give the colour, so one picture is enough for every colour. At the middle of the chest the ring reaches the edge of its area in the picture, and there the ink runs a few pixels past the edge. Without that, a thin line of bare skin shows at the seam.
 5. Each `.app` has one appearance for each colour, with one component: the mesh, or the morph file for the female body, with the matching `meshAppearance`. The components have names of their own, different from those of the game's tattoos.
 
 ## Make it your own
@@ -120,6 +120,7 @@ Every file is a copy of one of the game's own body tattoo files, with a few valu
 ## Good to know
 
 - A picture shows only where its mesh has skin and where that skin sits in the picture. The chest and the back are different places in it, so check your design in game.
+- In these meshes the left and right halves of the chest use the same place in the picture, so a design there comes out mirrored.
 - The meshes fit the game's own bodies. With a mod that changes the shape of the body, a mesh tattoo needs a version made for that body.
 - ECC's own colour picker for tattoos works on the tattoos of the game's lists. A tattoo added as a new part brings its colours in `colors`, as this one does.
 - New parts need a restart of the game after you install them or change the file.
