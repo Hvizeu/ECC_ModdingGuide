@@ -4,7 +4,7 @@ How to make your mod work with [Extended Character Creation](https://www.nexusmo
 
 You describe your mod in one small text file and ship it next to your archive. ECC reads the file and does the rest: it puts your options on the right body part, names them, shows their colours and takes their pictures. You do not change ECC, and most mods need no script.
 
-It needs ECC 3.21.1 or later, on game 2.5 or 2.51.
+It needs ECC 3.21.2 or later, on game 2.5 or 2.51.
 
 ## What you can do
 

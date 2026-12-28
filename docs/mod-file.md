@@ -1,6 +1,6 @@
 # The ECC mod file
 
-For mod authors. It needs ECC 3.21.1 or later, on game 2.5 or 2.51.
+For mod authors. It needs ECC 3.21.2 or later, on game 2.5 or 2.51.
 
 You describe your mod in one small text file and ship it next to your archive. ECC reads it and does the rest. You do not change ECC, and most mods need no script.
 
@@ -27,7 +27,7 @@ Every file starts with these lines:
 | `"format": 2` | The form of the file. Always 2 |
 | `"id": "my_mod"` | A short name for ECC: letters, digits and `_`. Never change it after a release: settings and characters are saved with it |
 | `"name"`, `"author"`, `"version"` | What the Mods tab shows |
-| `"needs"` | What your mod cannot work without: `"mods": ["ArchiveXL"]`, and `"ecc": "3.21.1"` for the lowest ECC. The Mods tab tells the player what is missing |
+| `"needs"` | What your mod cannot work without: `"mods": ["ArchiveXL"]`, and `"ecc": "3.21.2"` for the lowest ECC. The Mods tab tells the player what is missing |
 
 ECC reads the file each time the character creator opens. Change it, open the creator again, and you see the result. New parts and new hairs are the exception: they need a restart of the game.
 
@@ -192,7 +192,7 @@ For a mod with scripts. Your mod gets its own tab in ECC's Settings.
   "author": "Me",
   "version": "1.0.0",
   "needs": {
-    "ecc": "3.21.1"
+    "ecc": "3.21.2"
   },
   "settings": [
     {

@@ -5,7 +5,7 @@
   "author": "Me",
   "version": "1.0.0",
   "needs": {
-    "ecc": "3.21.1"
+    "ecc": "3.21.2"
   },
   "settings": [
     {

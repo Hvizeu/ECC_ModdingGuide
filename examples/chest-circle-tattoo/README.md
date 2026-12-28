@@ -8,7 +8,7 @@ It shows chapter 2 of [the guide](../../docs/mod-file.md#2-add-a-new-part), a ne
 
 ## Try it
 
-1. Install ECC 3.21.1 or later.
+1. Install ECC 3.21.2 or later.
 2. Copy the `archive` folder from [install](install) into your game folder.
 3. Start the game, open the character creator and pick Body ink. The part has a new entry, Chest circle, with Off, Circle and four colours.
 
