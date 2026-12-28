@@ -9,5 +9,6 @@ One mod file for each chapter of [the guide](../docs/mod-file.md). Copy the one 
 | [3-new-hair.ecc.json](3-new-hair.ecc.json) | A new hair |
 | [4-settings-and-menu.ecc.json](4-settings-and-menu.ecc.json) | Settings for a mod with scripts: a toggle, a choice, a slider and a button |
 | [5-languages-and-hides.ecc.json](5-languages-and-hides.ecc.json) | Texts in two languages, and what a part hides on V |
+| [chest-circle-tattoo](chest-circle-tattoo) | A whole mod: the archive, the mod file, the source files and a page that explains them |
 
 The names, slots and paths in the five files are made up. Put your own in their place.

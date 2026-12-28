@@ -1,0 +1,101 @@
+{
+  "format": 2,
+  "id": "ecc_example_chest_circle",
+  "name": "ECC example: chest circle tattoo",
+  "author": "Hvizeu",
+  "version": "1.0.1",
+  "needs": {
+    "ecc": "3.21.1"
+  },
+  "text": {
+    "en-us": {
+      "title": "Chest circle",
+      "circle": "Circle",
+      "black": "Black",
+      "red": "Red",
+      "cyan": "Cyan",
+      "white": "White"
+    },
+    "pt-br": {
+      "title": "C\u00edrculo no peito",
+      "circle": "C\u00edrculo",
+      "black": "Preto",
+      "red": "Vermelho",
+      "cyan": "Ciano",
+      "white": "Branco"
+    }
+  },
+  "new": {
+    "chest_circle_female": {
+      "part": "bink",
+      "name": "@title",
+      "body": "female",
+      "view": "torso",
+      "choices": [
+        {
+          "id": "circle",
+          "name": "@circle",
+          "app": "ecc_example\\chest_circle\\pwa_chest_circle.app",
+          "fpp": "ecc_example\\chest_circle\\pwa_chest_circle_fpp.app",
+          "colors": [
+            {
+              "name": "@black",
+              "color": "#0E0E12",
+              "look": "black"
+            },
+            {
+              "name": "@red",
+              "color": "#B0161C",
+              "look": "red"
+            },
+            {
+              "name": "@cyan",
+              "color": "#00BED6",
+              "look": "cyan"
+            },
+            {
+              "name": "@white",
+              "color": "#ECECEC",
+              "look": "white"
+            }
+          ]
+        }
+      ]
+    },
+    "chest_circle_male": {
+      "part": "bink",
+      "name": "@title",
+      "body": "male",
+      "view": "torso",
+      "choices": [
+        {
+          "id": "circle",
+          "name": "@circle",
+          "app": "ecc_example\\chest_circle\\pma_chest_circle.app",
+          "colors": [
+            {
+              "name": "@black",
+              "color": "#0E0E12",
+              "look": "black"
+            },
+            {
+              "name": "@red",
+              "color": "#B0161C",
+              "look": "red"
+            },
+            {
+              "name": "@cyan",
+              "color": "#00BED6",
+              "look": "cyan"
+            },
+            {
+              "name": "@white",
+              "color": "#ECECEC",
+              "look": "white"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

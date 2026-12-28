@@ -11,7 +11,7 @@ It needs ECC 3.21.1 or later, on game 2.5 or 2.51.
 | I want to | Read | Example |
 |---|---|---|
 | Put my option on a part, such as Neck, and give its colours | [Chapter 1](docs/mod-file.md#1-place-an-option-and-give-its-colours) | [1-place-and-colour](examples/1-place-and-colour.ecc.json) |
-| Add new cyberware, a tattoo or another attachment | [Chapter 2](docs/mod-file.md#2-add-a-new-part) | [2-new-part](examples/2-new-part.ecc.json) |
+| Add new cyberware, a tattoo or another attachment | [Chapter 2](docs/mod-file.md#2-add-a-new-part) | [2-new-part](examples/2-new-part.ecc.json), [chest circle tattoo](examples/chest-circle-tattoo) |
 | Add a new hair | [Chapter 3](docs/mod-file.md#3-add-a-new-hair) | [3-new-hair](examples/3-new-hair.ecc.json) |
 | Add settings for my mod | [Chapter 4](docs/mod-file.md#4-add-settings) | [4-settings-and-menu](examples/4-settings-and-menu.ecc.json) |
 | Open my own menu from ECC | [Chapter 5](docs/mod-file.md#5-add-your-own-menu) | [The script API](docs/api.md#mod-window-tab) |
@@ -49,13 +49,18 @@ The Mods tab of the creator lists your mod. When a line of your file is wrong, E
 
 ECC reads the file each time the creator opens. Change it, open the creator again, and you see the result. New parts and new hairs are the exception: they need a restart of the game.
 
+## A whole mod to take apart
+
+The [chest circle tattoo](examples/chest-circle-tattoo) is a small mod made for this guide: a ring on the chest, in four colours, for both bodies. The folder has the archive, the mod file, the source files and a page that explains each of them. Install it to see it in the creator, then change it into your own.
+![The chest circle in ECC's creator, with its colour row](images/chest-circle-creator.jpg)
+
 ## What is in this repository
 
 | Where | What it holds |
 |---|---|
 | [docs/mod-file.md](docs/mod-file.md) | The mod file: every chapter and every field |
 | [docs/api.md](docs/api.md) | The script API, for mods with redscript or Cyber Engine Tweaks scripts |
-| [examples](examples) | One mod file for each chapter, ready to copy |
+| [examples](examples) | One mod file for each chapter, and the chest circle tattoo |
 | [schema](schema/ecc-mod.schema.json) | A JSON schema. With it, editors such as Visual Studio Code mark mistakes while you type |
 
 ## Questions and problems
